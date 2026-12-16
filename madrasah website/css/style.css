@@ -1,0 +1,1766 @@
+/* রং, ফন্ট, প্রস্থ ও ছায়ার মতো সাইটজুড়ে ব্যবহৃত মান */
+:root {
+  --primary: #5b3a29;
+  --dark: #2c1b14;
+  --secondary: #8b6b52;
+  --gold: #b89a67;
+  --soft: #f7f4ef;
+  --border: #eae3dc;
+  --text: #292524;
+  --muted: #78716c;
+  --white: #fff;
+  --container: 1180px;
+  --shadow: 0 16px 40px rgba(44, 27, 20, .08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  /*
+  font-family: "Hind Siliguri", sans-serif;
+  */
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+}
+
+.home-page main > section:not(#home) {
+  display: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  background: var(--dark);
+  color: white;
+  padding: 10px 16px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* হেডার, লোগো এবং প্রধান নেভিগেশন */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 82px;
+  background: rgba(247,244,239,.94);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  height: calc(100% - 12px);
+  margin-block: 6px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  border: 1px solid rgba(184,154,103,.32);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff 0%, #fbf8f3 100%);
+  box-shadow: 0 5px 0 rgba(91,58,41,.08), 0 10px 22px rgba(44,27,20,.09), inset 0 1px 0 #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.brand img {
+  width: 54px;
+  height: 54px;
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand strong {
+  font-family: "Noto Serif Bengali", serif;
+  color: var(--dark);
+  font-size: 17px;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #eee6dc;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f3eee7, #fff);
+  box-shadow: inset 0 2px 4px rgba(44,27,20,.08), 0 1px 0 #fff;
+}
+
+.main-nav a {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: #eee5d9;
+  box-shadow: 0 3px 0 rgba(91,58,41,.12), 0 5px 10px rgba(44,27,20,.08);
+}
+
+.main-nav a.active {
+  color: var(--primary);
+  background: linear-gradient(180deg, #fff 0%, #f2e8d8 100%);
+  border-color: #e7d6ba;
+  box-shadow: 0 2px 0 #d9c29d, 0 3px 8px rgba(44,27,20,.08);
+}
+
+/* সংকীর্ণ স্ক্রিনে অনুদান লিংকটি নেভিগেশন মেনুতে দেখানো হয় */
+.mobile-donation {
+  display: none;
+}
+
+.menu-toggle {
+  position: relative;
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(91, 58, 41, .16);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f8f5f0);
+  box-shadow: 0 2px 8px rgba(44, 27, 20, .08), inset 0 1px 0 #fff;
+  padding: 0;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.menu-toggle:hover {
+  border-color: rgba(91, 58, 41, .32);
+  background: linear-gradient(180deg, #fff, #f2e8d8);
+  box-shadow: 0 4px 10px rgba(44, 27, 20, .12), inset 0 1px 0 #fff;
+}
+
+.menu-toggle:active {
+  box-shadow: 0 1px 3px rgba(44, 27, 20, .1), inset 0 1px 3px rgba(44, 27, 20, .08);
+  transform: translateY(1px);
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 10px;
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--dark);
+  transition: top .25s ease, left .25s ease, width .25s ease, transform .25s ease, opacity .2s ease;
+}
+
+.menu-toggle span:nth-child(1) {
+  top: 12px;
+}
+
+.menu-toggle span:nth-child(2) {
+  top: 20px;
+}
+
+.menu-toggle span:nth-child(3) {
+  top: 28px;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  left: 10px;
+  width: 13px;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  left: 13px;
+  width: 18px;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  left: 21px;
+  width: 13px;
+}
+
+/* সাধারণ ও ছোট বাটনের ডিজাইন */
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  padding: 10px 20px;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(91,58,41,.18);
+  background: var(--dark);
+}
+
+.button-small {
+  min-height: 42px;
+  padding: 8px 15px;
+  font-size: 14px;
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--primary);
+}
+
+.button-outline:hover {
+  color: white;
+}
+
+/* হোমপেজের প্রধান পরিচিতিমূলক অংশ */
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-copy h1 {
+  max-width: 620px;
+  margin: 10px 0 18px;
+  font-family: "Noto Serif Bengali", serif;
+  color: var(--dark);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.18;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--secondary);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero-badge {
+  position: absolute;
+  left: -30px;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--gold);
+}
+
+.hero-badge strong {
+  color: var(--dark);
+}
+
+.hero-badge span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* সাধারণ সেকশন, দুই-কলামের বিন্যাস এবং শিরোনাম */
+.section {
+  padding: 92px 0;
+}
+
+.section-soft {
+  background: var(--soft);
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.split-layout.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.section-image img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.section-copy h1, .section-copy h2, .section-heading h1, .section-heading h2, .admission-info h1, .admission-info h2 {
+  margin: 8px 0 18px;
+  font-family: "Noto Serif Bengali", serif;
+  color: var(--dark);
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.25;
+}
+
+.section-copy p {
+  color: var(--muted);
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.section-heading.centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading.centered h2 {
+  margin-bottom: 10px;
+}
+
+.principles-heading {
+  margin-top: 80px;
+}
+
+.principles-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principle-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px 24px;
+  border: 1px solid rgba(184, 154, 103, .32);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #fff, #faf7f2);
+  box-shadow: 0 5px 0 rgba(91, 58, 41, .08), 0 12px 24px rgba(44, 27, 20, .06);
+}
+
+.principle-number {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #8b6b52, var(--primary));
+  box-shadow: 0 4px 0 #382218, inset 0 1px 2px rgba(255, 255, 255, .4);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.principle-item p {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+/* পরিসংখ্যান, ইতিহাসের টাইমলাইন এবং টিম কার্ড */
+.stats-grid, .cards-grid, .people-grid, .gallery-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-card {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(44,27,20,.04);
+  transition: .25s;
+}
+
+.stat-card:hover, .feature-card:hover, .person-card:hover, .news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.stat-card strong {
+  color: var(--primary);
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 28px;
+}
+
+.stat-card span {
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  position: relative;
+}
+
+.timeline-item {
+  border-top: 3px solid var(--gold);
+  padding: 24px 20px 0 0;
+}
+
+.timeline-item span {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timeline-item h3 {
+  margin: 8px 0;
+  color: var(--dark);
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+.portrait {
+  order: 2;
+}
+
+.portrait img {
+  height: 520px;
+}
+
+.role {
+  color: var(--gold) !important;
+  font-weight: 700;
+}
+
+.leadership-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 48px;
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff, #f4eee7);
+  border: 1px solid rgba(184, 154, 103, .28);
+  border-radius: 20px;
+  box-shadow:
+    14px 14px 32px rgba(44, 27, 20, .10),
+    -10px -10px 24px rgba(255, 255, 255, .95),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+  transform-style: preserve-3d;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.leadership-card:hover {
+  transform: translateY(-6px) rotateX(1deg);
+  box-shadow:
+    18px 20px 38px rgba(44, 27, 20, .14),
+    -10px -10px 24px rgba(255, 255, 255, .95);
+}
+
+.leadership-card h2 {
+  margin: 8px 0 8px;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--dark);
+}
+
+.leadership-card .role {
+  margin: 8px 0 16px;
+  color: var(--dark) !important;
+  font-size: 18.72px;
+  line-height: 1.7;
+}
+
+.leadership-card blockquote {
+  max-width: 680px;
+  margin: 24px auto 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 10px 22px rgba(44, 27, 20, .06);
+}
+
+blockquote {
+  margin: 22px 0 0;
+  padding: 20px 24px;
+  border-left: 3px solid var(--gold);
+  background: white;
+  color: var(--text);
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 20px;
+}
+
+/* শিক্ষক, বিভাগ ও নিয়মাবলির কার্ড এবং তথ্য তালিকা */
+.people-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.person-card {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff, #f3ede6);
+  border: 1px solid rgba(184, 154, 103, .22);
+  border-radius: 18px;
+  box-shadow:
+    10px 10px 24px rgba(44, 27, 20, .10),
+    -7px -7px 18px rgba(255, 255, 255, .95),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+  transform-style: preserve-3d;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.person-card::before {
+  content: "";
+  width: 52px;
+  height: 4px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 4px 8px rgba(184, 154, 103, .25);
+}
+
+.person-card h3 {
+  margin: 0 18px 6px;
+  color: var(--dark);
+}
+
+.person-card p {
+  margin: 0 18px;
+  color: var(--muted);
+}
+
+.cards-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cards-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-card {
+  min-height: 180px;
+  padding: 26px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: .25s;
+}
+
+.feature-card h2, .feature-card h3 {
+  margin: 8px 0;
+  color: var(--dark);
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card-number {
+  color: var(--gold);
+  font-family: "Noto Serif Bengali", serif;
+  font-weight: 700;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.check-list li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ভর্তি কল-আউট এবং গ্যালারি */
+.admission-layout {
+  display: grid;
+  grid-template-columns: 1.5fr .7fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.admission-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px;
+  background: var(--dark);
+  color: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.admission-card p {
+  margin: 0;
+  color: #d8cfc7;
+}
+
+.admission-card strong {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 28px;
+}
+
+.admission-card .button {
+  margin-top: 10px;
+  background: white;
+  color: var(--dark);
+  border-color: white;
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gallery-grid.facilities-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gallery-category + .gallery-category {
+  margin-top: 56px;
+}
+
+.gallery-category .section-heading {
+  margin-bottom: 22px;
+}
+
+.gallery-help {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.gallery-help code {
+  color: var(--primary);
+  font-size: .92em;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0;
+  background: transparent;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: block;
+  background: rgba(44,27,20,.88);
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.gallery-placeholder {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 2px dashed rgba(139, 107, 82, .45);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #fbf9f5, #f1ebe2);
+  color: var(--primary);
+  text-align: center;
+}
+
+.gallery-placeholder small {
+  color: var(--muted);
+}
+
+.gallery-placeholder-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 154, 103, .55);
+  border-radius: 50%;
+  background: white;
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* নোটিশ বোর্ড এবং পরীক্ষার ফলাফলের কার্ড */
+.notice-list {
+  display: grid;
+  gap: 12px;
+}
+
+.notice-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 44px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+
+.notice-item time {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.notice-item h2, .notice-item h3 {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+
+.notice-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  color: var(--primary);
+}
+
+.result-card {
+  padding: 38px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+}
+
+.result-card .eyebrow {
+  color: #d5c4b5;
+}
+
+.result-card h3 {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 28px;
+}
+
+.result-card p {
+  color: #efeae5;
+}
+
+.result-card .text-link {
+  color: white;
+  border-color: #a98d7c;
+}
+
+/* সংবাদ, ভিডিও এবং ডাউনলোড লিংক */
+.news-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: .25s;
+}
+
+.news-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.news-card div {
+  padding: 20px;
+}
+
+.news-card time {
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.news-card h2, .news-card h3 {
+  margin: 6px 0;
+  color: var(--dark);
+}
+
+.news-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.video-card {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-button {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.download-list {
+  display: grid;
+}
+
+.download-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.download-item span {
+  display: flex;
+  flex-direction: column;
+}
+
+.download-item small {
+  color: var(--muted);
+}
+
+.download-item b {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+}
+
+/* অনুদানের পেমেন্ট তথ্য ও নম্বর কপি বাটন */
+.payment-card {
+  padding: 26px;
+  background: rgb(255, 255, 255);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.payment-name {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.payment-mark {
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.bkash {
+  color: #d4145a;
+}
+
+.nagad {
+  color: #ed6c20;
+}
+
+.bank {
+  color: #0d9408;
+}
+
+.payment-card dl {
+  margin: 0;
+}
+
+.payment-card dl div {
+  padding: 8px 0;
+}
+
+.payment-card dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.payment-card dd {
+  margin: 2px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.copy-button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--primary);
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+/* FAQ accordion এবং যোগাযোগের তথ্য */
+.faq-layout {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 60px;
+}
+
+.accordion {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item h3 {
+  margin: 0;
+}
+
+.faq-item button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 18px 0;
+  text-align: left;
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .25s ease;
+}
+
+.faq-answer p {
+  margin: 0 35px 18px 0;
+  color: var(--muted);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 180px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contact-details, .map-card {
+  min-height: 330px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+
+.contact-details {
+  padding: 30px;
+}
+
+.contact-details address {
+  display: grid;
+  gap: 18px;
+  font-style: normal;
+}
+
+.contact-details address div {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-details address span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-details address strong, .contact-details address a {
+  color: var(--dark);
+}
+
+.contact-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.map-card {
+  display: grid;
+  place-items: center;
+  background: #ebe5dc;
+  text-align: center;
+}
+
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  border: 0;
+  border-radius: inherit;
+}
+
+.map-card div {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.map-card strong {
+  color: var(--primary);
+}
+
+/* পেজের নিচের ফুটার */
+.site-footer {
+  padding: 64px 0 20px;
+  background: var(--dark);
+  color: white;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand img {
+  width: 54px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-brand h2 {
+  margin: 12px 0 4px;
+  font-family: "Noto Serif Bengali", serif;
+}
+
+.footer-grid h3 {
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+.footer-grid p, .footer-grid a {
+  color: #d4cbc5;
+  font-size: 14px;
+}
+
+.footer-grid > div:not(.footer-brand) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: #d4cbc5;
+  font-size: 13px;
+}
+
+/* ছবি পপ-আপ, বার্তা এবং স্ক্রলে কনটেন্ট দেখানোর অ্যানিমেশন */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-items: center;
+  background: rgba(20,12,8,.92);
+  padding: 40px;
+}
+
+.lightbox.open {
+  display: grid;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--dark);
+  font-size: 28px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 300;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: var(--dark);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: .25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quick-contact {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.quick-contact-toggle {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(91, 58, 41, .16);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #f8f5f0);
+  box-shadow: 0 2px 8px rgba(44, 27, 20, .08), inset 0 1px 0 #fff;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.quick-contact-toggle:hover {
+  border-color: rgba(91, 58, 41, .32);
+  background: linear-gradient(180deg, #fff, #f2e8d8);
+  box-shadow: 0 4px 10px rgba(44, 27, 20, .12), inset 0 1px 0 #fff;
+  transform: translateY(-2px);
+}
+
+.quick-contact-toggle:active {
+  box-shadow: 0 1px 3px rgba(44, 27, 20, .1), inset 0 1px 3px rgba(44, 27, 20, .08);
+  transform: translateY(1px);
+}
+
+.quick-contact-toggle-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  transition: transform .25s ease;
+  filter: drop-shadow(0 1px 1px rgba(44, 27, 20, .14));
+}
+
+.quick-contact.open .quick-contact-toggle-icon {
+  transform: rotate(-12deg) scale(.92);
+}
+
+.quick-contact-links {
+  perspective: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.quick-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 7px 15px 7px 9px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff 0%, #fbf8f3 60%, #e8dfd3 100%);
+  box-shadow:
+    0 5px 0 #c9b9a6,
+    0 10px 18px rgba(44, 27, 20, .2),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+  color: var(--dark);
+  font-weight: 600;
+  opacity: 0;
+  transform: perspective(700px) rotateY(-18deg) translateY(14px) scale(.9);
+  transition: opacity .2s ease, transform .3s ease, box-shadow .2s ease;
+}
+
+.quick-contact-link img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px rgba(44, 27, 20, .2));
+}
+
+.quick-contact-link.is-unavailable {
+  cursor: not-allowed;
+  filter: grayscale(.35);
+}
+
+.quick-contact.open .quick-contact-links {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.quick-contact.open .quick-contact-link {
+  opacity: 1;
+  transform: perspective(700px) rotateY(0) translateY(0) scale(1);
+}
+
+.quick-contact.open .quick-contact-link:nth-child(2) {
+  transition-delay: .05s;
+}
+
+.quick-contact.open .quick-contact-link:nth-child(3) {
+  transition-delay: .1s;
+}
+
+.quick-contact-link:not(.is-unavailable):hover {
+  box-shadow:
+    0 8px 0 #c9b9a6,
+    0 14px 22px rgba(44, 27, 20, .24),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+  transform: perspective(700px) rotateY(0) translateY(-4px) scale(1.03);
+}
+
+.quick-contact-link:not(.is-unavailable):active {
+  box-shadow:
+    0 2px 0 #c9b9a6,
+    0 5px 10px rgba(44, 27, 20, .16),
+    inset 0 2px 3px rgba(255, 255, 255, .85);
+  transform: perspective(700px) translateY(2px) scale(.98);
+}
+
+/* কিবোর্ড দিয়ে ফোকাস করা উপাদানের দৃশ্যমান সীমারেখা */
+:focus-visible {
+  outline: 3px solid #b89a67;
+  outline-offset: 3px;
+}
+
+/* ছোট ল্যাপটপে হেডার ও নেভিগেশনের জায়গা কমানো */
+@media (max-width: 1100px) {
+  .header-donation {
+    display: none;
+  }
+
+  .mobile-donation {
+    display: block;
+  }
+
+  .main-nav a.mobile-donation,
+  .main-nav a.mobile-donation.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+  }
+
+  .main-nav a.mobile-donation:hover {
+    background: var(--dark);
+    color: var(--white);
+    border-color: var(--dark);
+  }
+
+  .header-inner {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+
+  .main-nav {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .main-nav a {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+}
+
+/* ট্যাবলেট ও ছোট স্ক্রিনে কলাম একটির নিচে একটি সাজানো */
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .site-header {
+    height: 72px;
+  }
+
+  .header-inner {
+    height: 100%;
+    margin-block: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    position: absolute;
+    left: auto;
+    right: 14px;
+    top: 72px;
+    display: grid;
+    width: min(340px, calc(100vw - 28px));
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 9px;
+    padding: 14px;
+    background: linear-gradient(180deg, #f3eee7, #fff);
+    border: 1px solid rgba(184, 154, 103, .4);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 2px 4px rgba(44, 27, 20, .08),
+      0 5px 0 rgba(91, 58, 41, .08),
+      0 18px 32px rgba(44, 27, 20, .18);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px) scale(.96);
+    transform-origin: top right;
+    transition: opacity .2s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+
+  .main-nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition: opacity .2s ease, transform .25s ease, visibility 0s;
+  }
+
+  .main-nav a {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    padding: 9px 12px;
+    border: 1px solid rgba(184, 154, 103, .28);
+    border-radius: 11px;
+    background: linear-gradient(180deg, #fff, #f7f2ea);
+    box-shadow:
+      0 3px 0 rgba(91, 58, 41, .1),
+      0 5px 9px rgba(44, 27, 20, .08),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+    white-space: normal;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    transform: translateY(-2px);
+    color: var(--primary);
+    background: linear-gradient(180deg, #fff, #f2e8d8);
+    border-color: #d6bd95;
+    box-shadow:
+      0 4px 0 #d9c29d,
+      0 7px 12px rgba(91, 58, 41, .12),
+      inset 0 1px 0 rgba(255, 255, 255, .95);
+  }
+
+  .main-nav a.active:not(.mobile-donation) {
+    color: var(--primary);
+    background: linear-gradient(145deg, #fff 0%, #f2e8d8 72%, #e8d7ba 100%);
+    border-color: #d6bd95;
+    box-shadow:
+      0 4px 0 #c5a977,
+      0 8px 14px rgba(44, 27, 20, .15),
+      inset 0 2px 3px rgba(255, 255, 255, .95);
+    font-weight: 700;
+  }
+
+  .main-nav a:active:not(.mobile-donation) {
+    transform: translateY(2px);
+    background: linear-gradient(145deg, #e1c798, #f8e9ca);
+    box-shadow:
+      0 1px 0 #a78654,
+      inset 0 2px 5px rgba(44, 27, 20, .14);
+  }
+
+  .main-nav a.mobile-donation {
+    grid-column: 1 / -1;
+    justify-content: center;
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  .main-nav a.mobile-donation:hover,
+  .main-nav a.mobile-donation.active {
+    border-color: var(--dark);
+    background: var(--dark);
+    color: var(--white);
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 64px 0;
+  }
+
+  .hero-grid, .split-layout, .split-layout.reverse, .admission-layout, .faq-layout, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 38px;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-visual img {
+    height: 360px;
+  }
+
+  .hero-badge {
+    left: 15px;
+  }
+
+  .stats-grid, .people-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid.three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid.facilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .faq-layout {
+    gap: 20px;
+  }
+
+}
+
+/* মোবাইল স্ক্রিনের জন্য ফন্ট, ব্যবধান ও গ্রিড সমন্বয় */
+@media (max-width: 560px) {
+  .container {
+    width: min(calc(100% - 28px), var(--container));
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .brand img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .hero {
+    padding: 42px 0 58px;
+  }
+
+  .hero-copy h1 {
+    font-size: 38px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-visual img {
+    height: 300px;
+  }
+
+  .hero-badge {
+    bottom: 12px;
+    min-width: 160px;
+  }
+
+  .split-layout {
+    gap: 34px;
+  }
+
+  .section-image img {
+    height: 300px;
+  }
+
+  .portrait {
+    order: 0;
+  }
+
+  .portrait img {
+    height: 380px;
+  }
+
+  .stats-grid, .people-grid, .cards-grid.two, .cards-grid.three, .gallery-grid, .gallery-grid.facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .person-card img {
+    height: 320px;
+  }
+
+  .notice-item {
+    grid-template-columns: 70px 1fr 40px;
+    gap: 8px;
+  }
+
+  .notice-item p {
+    display: none;
+  }
+
+  .video-card {
+    height: 280px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .site-footer {
+    padding: 36px 0 16px;
+  }
+
+  .footer-brand img {
+    width: 42px;
+  }
+
+  .footer-brand h2 {
+    margin: 8px 0 2px;
+    font-size: 17px;
+  }
+
+  .footer-grid h3 {
+    margin: 0 0 2px;
+    font-size: 15px;
+  }
+
+  .footer-grid p {
+    margin: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-grid > div:not(.footer-brand) {
+    gap: 3px;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .lightbox {
+    padding: 18px;
+  }
+
+}
+
+/* ব্যবহারকারীর reduced motion পছন্দকে সম্মান করা */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
